@@ -2,6 +2,12 @@
 
 En svensk, kontofri marknadsenkät med fyra adaptiva frågevägar, fyra AI-profiler och en intern analysvy. Insamlingsversionen är `2026-12-market-v1`. Next.js App Router, React, TypeScript, lokalt bundlad Geist, Tailwind CSS, PostgreSQL, Zod, Auth.js och Recharts.
 
+## Utseende och integritetsbeslut
+
+Enkäten använder referensbildens benvita, svarta och varmgrå färgskala. Startsidan har en egen illustrerad julmarknadsbiljett. På frågesidan ligger svaren i en smal kolumn med rundade svarskort. Den svarta loggan är en transparent vektoråtergivning från teamets bildreferens. Samma lokala logotypfil används på sidorna, biljetten, admininloggningen och QR-skylten.
+
+Teamet har godkänt integritetsuppgifterna för v1 och hanteringen av minderåriga. Deltagare under 18 år kan besvara de ordinarie frågorna. Frivillig fritext kräver angiven vuxen åldersgrupp i både formuläret och servervalideringen. Den driftansvarige fyller i de faktiska kontakt- och behandlingsuppgifterna i produktionsmiljön enligt avsnittet om Vercel och Neon.
+
 ## Starta lokalt
 
 Använd Node.js 24 och npm. Kör följande i projektroten som en vanlig användare.
@@ -15,7 +21,7 @@ Låt den terminalen vara öppen. Hjälpprogrammet startar en lokal PostgreSQL p�
 
 ```sh
 node --env-file=.local/test.env scripts/migrate.mjs
-node --env-file=.local/test.env node_modules/next/dist/bin/next dev -p 3000
+node --env-file=.local/test.env --run dev -- -p 3000
 ```
 
 Öppna startsidan på port 3000. Ctrl+C stoppar respektive process. Den lokala utvecklingsdatabasen finns kvar i `.local/pg`. För en egen **utvecklingsdatabas**, fyll i `.env.local` enligt `.env.example`, kör `npm run db:migrate` och `npm run dev`. Förhandsvisningar ska använda testdata. Produktionsdatabasen och produktionsnycklarna hör endast till Production.
@@ -45,7 +51,7 @@ Instrumentpanelen redovisar täljare och nämnare. Åldersfilter döljer måttet
 
 ### Gallring och återställning
 
-Ställ in godkänd `RETENTION_DAYS`. Förslaget är 90 dagar, räknat från sessionsstart. `npm run db:purge` visar antalet berörda sessioner. `npm run db:purge -- --apply` raderar dem och svaren via FK-cascade, även ofullständiga sessioner omfattas. Kör mot vald miljö från ett säkert driftjobb, med frekvens och tidsmarginal enligt beslutad policy. Larma vid fel, verifiera både resultat och ålder på äldsta kvarvarande rad. Dokumentera separat gallring av exporter, loggar och backuper. Vid behov, bevara enbart godkända, icke identifierande aggregat före gallring.
+Ställ in godkänd `RETENTION_DAYS`. Den dokumenterade rådataperioden för v1 är 90 dagar, räknat från sessionsstart. `npm run db:purge` visar antalet berörda sessioner. `npm run db:purge -- --apply` raderar dem och svaren via FK-cascade, även ofullständiga sessioner omfattas. Kör mot vald miljö från ett säkert driftjobb, med frekvens och tidsmarginal enligt beslutad policy. Larma vid fel, verifiera både resultat och ålder på äldsta kvarvarande rad. Dokumentera separat gallring av exporter, loggar och backuper. Vid behov, bevara enbart godkända, icke identifierande aggregat före gallring.
 
 Ta en återställningspunkt i Neon före migration. Provåterställ till en **separat gren**, kontrollera migrationsjournal och radantal och starta föregående appversion mot grenen i en skyddad miljö. Använd Vercels föregående fungerande deployment vid en kompatibel kodrollback. Vid databasändring efter påbörjad insamling, säkra nya svar och planera framåtriktad korrigering eller kontrollerad återställning innan databaskopplingen byts.
 
@@ -67,19 +73,20 @@ Tester täcker bl.a. alla frågevägar, exklusiva alternativ, normalisering, pro
 
 ## Förbered Vercel och Neon
 
-1. Välj godkänd kommersiell Vercel-plan och en separat Neon-databas i godkänd EU-region. Skapa isolerade produktions- och testdatabaser eller grenar med egna roller och lösenord. Kontrollera kostnader, personuppgiftsbiträdesavtal, underbiträden, loggning, backupperiod och behandling av minderåriga.
+1. Välj godkänd kommersiell Vercel-plan och en separat Neon-databas i godkänd EU-region. Skapa isolerade produktions- och testdatabaser eller grenar med egna roller och lösenord. Kontrollera kostnader, personuppgiftsbiträdesavtal, underbiträden, loggning, backupperiod och att driften följer det godkända minderårigflödet.
 2. Importera detta repo som separat Next.js-projekt i Vercel. Använd Node 24, projektroten, `npm ci`, byggkommandot i `vercel.json` och `main` som produktionsgren. Använd en stabil, åtkomstskyddad previewadress för test och OAuth. Placera funktionerna nära Neon. Anslut domänen när ägandet verifierats.
 3. Lägg in värdena från `.env.example` per miljö. Använd Neons PostgreSQL-URL med TLS (`sslmode=verify-full` rekommenderas) och poolad endpoint för appen. Kör migrationerna i ett behörigt jobb mot rätt databas med en migreringsroll. Ge appens databasroll åtkomst till nödvändiga SELECT-, INSERT- och UPDATE-operationer, inklusive radlås, och håll gallringsbehörighet hos driftjobbet. Publicera aldrig databasadress eller OAuth-hemligheter i NEXT_PUBLIC-variabler.
-4. Verifiera den publika enkätadressen och Boring Contexts officiella produktadress. Ange dem i `NEXT_PUBLIC_SITE_URL` och `NEXT_PUBLIC_PRODUCT_URL` **före bygge**. Ange juridisk avsändare, övervakad kontaktadress, beslut om rättslig grund och beslutad lagringstid. Läs hela `/privacy` i preview. Sätt `LAUNCH_APPROVED=yes` först efter dokumenterat godkännande av integritet, minderårigflöde, leverantörer, gallring och skarp insamling. Produktionsbygge och produktions-API kontrollerar inställningarna. Bygg för rätt miljö när värden ändras.
+4. Verifiera den publika enkätadressen och Boring Contexts officiella produktadress. Ange dem i `NEXT_PUBLIC_SITE_URL` och `NEXT_PUBLIC_PRODUCT_URL` **före bygge**. Ange juridisk avsändare, övervakad kontaktadress, beslut om rättslig grund och beslutad lagringstid. Läs hela `/privacy` i preview. Sätt `LAUNCH_APPROVED=yes` när driften, gallringen och skarp insamling är godkända för lansering. Produktionsbygge och produktions-API kontrollerar inställningarna. Bygg för rätt miljö när värden ändras.
 5. Kör testerna, prova riktiga OAuth-inloggningar med ett tillåtet och ett otillåtet konto, prova utloggning och direktåtkomst till båda admin-API:erna. Kontrollera gallring och export i testmiljön. Genomför pilot med 5–10 personer, inklusive sällananvändare, icke-användare, flerverktygsanvändare och olika åldersgrupper. Notera median (mål högst 90 s) och slutförandegrad (mål minst 85 %). Prova VoiceOver eller TalkBack, tangentbord och monterplattan. Upprepa mobil prestanda- och tillgänglighetsmätning på preview över representativ anslutning.
 6. Efter lanseringsbeslut, publicera produktionsbygget. Verifiera HTTPS, rätt domän och OAuth-callback på mobilnät och Wi-Fi. Skapa ett eget, tydligt avgränsat testsvar, notera dess **sessions-ID** separat och kontrollera att precis en rad sparats. Radera endast denna identifierade testsession med parameteriserad `DELETE FROM survey_sessions WHERE id = $1` i godkänd driftmiljö och verifiera att svarsraden också försvunnit.
 7. Med verifierad produktionsadress och godkännande i miljön, kör `npm run market:sign`. Kommandot hämtar startsidan och genererar en utskrivbar skylt i `.local/marknadsskylt.html`. Provskanna den med två olika mobiler och kontrollera `source=qr`. Visa tidsuppgift först efter pilot. Bjud in till enkäten före produktdemonstrationen. Utdelning av godis ska vara oberoende av deltagande.
 
 ## Resultat från den lokala acceptanskontrollen
 
-Körmiljön var Node 24.22.3, Next.js 16.5.1, Chromium 156 och en lokal PostgreSQL-instans. Formatering, ESLint, TypeScript och produktionsbygge kontrollerades. Vitest omfattar 18 enhetstester och två integrationstester med flera databas- och API-kontroller. Playwright omfattar 12 webbläsartester. Produktionsberoendena gav noll rapporterade sårbarheter vid `npm audit --omit=dev`.
+Körmiljön var Node 24.22.3, Next.js 16.5.1, Chromium 156 och en lokal PostgreSQL-instans. Formatering, ESLint, TypeScript och produktionsbygge kontrollerades. Vitest omfattar 18 enhetstester och två integrationstester med flera databas- och API-kontroller. Playwright omfattar 13 webbläsartester. Produktionsberoendena gav noll rapporterade sårbarheter vid `npm audit --omit=dev`.
 
 - Parallelldubletter och återförsök efter tappad serverkvittens gav en svarspost. Ändringar av frågeväg, otillåten fritext, tomma fördelningar, små urval, export, gallring och åtkomst för tillåtna respektive nekade testsessioner kontrollerades.
-- Layout och tangentbordsstyrning provades vid 320, 390, 768 och 1280 px. axe-kontrollen av frågesidan passerade. Startsidan granskades visuellt i både mobil- och desktopstorlek.
-- Lighthouse 13.8 mätte lokalt produktionsbygge av startsidan i mobilläge med simulerad nätverksfördröjning på 150 ms och fyrfaldig CPU-inbromsning. En körning gav **100/100 i tillgänglighet**, **98/100 i prestanda** och **0,8 s LCP**. Upprepa mätningen på driftsatt adress.
+- Layout och tangentbordsstyrning provades vid 320, 390, 768 och 1280 px. axe-kontrollerna av startsidan, frågesidan och integritetssidan passerade. Startsidan granskades visuellt i mobil- och desktopstorlek och kontrollerades för horisontell scroll även vid 1920 px.
+- Lighthouse 13.8 mätte det lokala produktionsbyggets startsida i mobilläge med simulerad nätverksfördröjning på 150 ms och fyrfaldig CPU-inbromsning. En körning gav **100/100 i tillgänglighet**, **99/100 i prestanda** och **0,8 s LCP**. Upprepa mätningen på driftsatt adress.
+- QR-skylten provrenderades med testadress. Den rymdes på en stående A4-sida och båda loggorna laddades från den fristående utskriftsfilen.
 - Test med fysisk skärmläsare, pilot med deltagare, uppföljning av marknadens insamlingsmål, verkligt OAuth-utbyte, Vercel/Neon-drift och provskanning av tryckt skylt återstår. Följ lanseringsstegen ovan och dokumentera utfallet innan skarp insamling.

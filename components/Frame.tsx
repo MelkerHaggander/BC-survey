@@ -1,14 +1,20 @@
-import { Snowflake } from "lucide-react";
-export function Brand() {
+import Image from "next/image";
+import { ArrowUpRight, Snowflake } from "lucide-react";
+
+export function Brand({ secondary = false }: { secondary?: boolean }) {
   return (
-    <span className="brand">
-      <span aria-hidden="true" className="brandmark">
-        b.
-      </span>
-      Boring Context
-    </span>
+    <Image
+      className="brand"
+      src="/brand/boring-context.svg"
+      width={202}
+      height={64}
+      alt="Boring Context"
+      loading={secondary ? "lazy" : "eager"}
+      unoptimized
+    />
   );
 }
+
 export function Frame({
   children,
   kiosk = false,
@@ -17,18 +23,22 @@ export function Frame({
   kiosk?: boolean;
 }) {
   return (
-    <div className={"shell " + (kiosk ? "kiosk" : "")}>
-      <header>
+    <div className={"shell" + (kiosk ? " kiosk" : "")}>
+      <header className="masthead">
         <Brand />
         <span className="event">
-          <Snowflake size={15} aria-hidden />
+          <Snowflake size={15} aria-hidden="true" />
           Julmarknad 2026
         </span>
       </header>
       {children}
-      <footer>
-        <span>Boring Context · 2026</span>
-        {!kiosk && <a href="/privacy">Integritet</a>}
+      <footer className="site-footer">
+        <Brand secondary />
+        {!kiosk && (
+          <a href="/privacy">
+            Integritet <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
       </footer>
     </div>
   );

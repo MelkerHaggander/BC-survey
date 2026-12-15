@@ -29,7 +29,7 @@ const drawings: Record<Profile, React.ReactNode> = {
         [36, 70],
         [74, 74],
       ].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r={7} fill="#0a0a0a" />
+        <circle key={x} cx={x} cy={y} r={7} fill="var(--paper)" />
       ))}
     </>
   ),

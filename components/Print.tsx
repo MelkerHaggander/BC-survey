@@ -1,20 +1,31 @@
+import { Brand } from "./Frame";
+
 // Linjerna bygger en stiliserad iskristall för julmarknadens trycksak.
 export default function Print() {
   return (
     <div className="print" aria-hidden="true">
       <div className="print-head">
-        <b>BC / 26</b>
-        <span>JULMARKNAD</span>
+        <Brand />
+        <span>
+          Julmarknad
+          <br />
+          2026
+        </span>
       </div>
       <svg viewBox="0 0 300 300" fill="none" focusable="false">
         <defs>
           <pattern
             id="grid"
-            width="15"
-            height="15"
+            width="12"
+            height="12"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="7.5" cy="7.5" r=".8" fill="#777" />
+            <path
+              d="M12 0H0V12"
+              stroke="#cbcbbf"
+              strokeWidth=".55"
+              fill="none"
+            />
           </pattern>
         </defs>
         <rect width="300" height="300" fill="url(#grid)" />

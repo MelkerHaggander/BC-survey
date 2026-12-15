@@ -146,7 +146,7 @@ export default function Dashboard() {
                     <BarChart data={b.points}>
                       <XAxis dataKey="label" hide />
                       <YAxis hide />
-                      <Bar dataKey="n" fill="#8dd4ab" />
+                      <Bar dataKey="n" fill="var(--ink)" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

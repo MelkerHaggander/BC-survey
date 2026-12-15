@@ -40,6 +40,6 @@ export default function OptionIcon({
         ? cases[code as keyof typeof cases]
         : null;
   return Icon ? (
-    <Icon size={16} aria-hidden="true" className="shrink-0 text-neutral-400" />
+    <Icon size={16} aria-hidden="true" className="option-icon" />
   ) : null;
 }

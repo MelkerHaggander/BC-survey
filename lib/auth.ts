@@ -13,6 +13,11 @@ export function allowed(id: unknown) {
 }
 export const authOptions: NextAuthOptions = {
   secret: process.env.AUTH_SECRET,
+  theme: {
+    colorScheme: "light",
+    brandColor: "#181817",
+    logo: "/brand/boring-context.svg",
+  },
   providers: [
     GitHub({
       clientId: process.env.AUTH_GITHUB_ID || "",

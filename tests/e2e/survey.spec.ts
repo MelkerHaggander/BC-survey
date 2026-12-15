@@ -280,3 +280,41 @@ test("kiosk skyddar pågående inskickning och webbläsarhistorik", async ({
   ).toBeVisible();
   expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
 });
+
+test("den lokala loggan och den ljusa startsidan fungerar i mobil och desktop", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const logo = page
+    .getByRole("banner")
+    .getByRole("img", { name: "Boring Context" });
+  await expect(logo).toBeVisible();
+  expect(
+    await logo.evaluate(async (element: HTMLImageElement) => {
+      await element.decode();
+      return (
+        new URL(element.currentSrc).origin === location.origin &&
+        element.naturalWidth > 0
+      );
+    }),
+  ).toBe(true);
+  for (const width of [320, 390, 768, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => getComputedStyle(document.documentElement).colorScheme,
+      ),
+    ).toBe("light");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await expect(
+      page.getByRole("button", { name: "Starta testet" }),
+    ).toBeVisible();
+  }
+  await page.getByRole("link", { name: "Läs hur vi hanterar svaren" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(logo).toBeVisible();
+});

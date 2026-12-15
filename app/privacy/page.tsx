@@ -46,12 +46,9 @@ export default async function Privacy({
         </p>
         <h2>Hur länge?</h2>
         <p>
-          {e.RETENTION_DAYS
-            ? "Rådata och ofullständiga sessioner raderas senast efter " +
-              e.RETENTION_DAYS +
-              " dagar."
-            : "Föreslagen lagringstid är 90 dagar. Slutlig tid fastställs inför insamling."}{" "}
-          Därefter kan sammanställd statistik behållas.
+          Lagringstiden för rådata och ofullständiga sessioner är{" "}
+          {e.RETENTION_DAYS || "90"} dagar från det att testet startas. Därefter
+          kan sammanställd statistik behållas.
         </p>
         <h2>Dina rättigheter och kontakt</h2>
         <p>
