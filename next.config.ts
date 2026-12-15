@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+
 const config: NextConfig = {
   poweredByHeader: false,
   async headers() {
@@ -20,7 +21,18 @@ const config: NextConfig = {
           },
         ],
       },
+      {
+        source: "/api/auth/signin",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://github.com; object-src 'none'",
+          },
+        ],
+      },
     ];
   },
 };
+
 export default config;
