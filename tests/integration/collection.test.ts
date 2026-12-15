@@ -1,4 +1,4 @@
-import { beforeAll, afterAll, it, expect } from "vitest";
+import { beforeAll, afterAll, it, expect, vi } from "vitest";
 import { randomUUID, randomBytes } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { scratchDatabase } from "../database.mjs";
@@ -119,6 +119,44 @@ it("tom databas, parallella starter och inskickningar, beständigt resultat efte
   expect(purge("--apply")).toContain(": 1");
   expect(await dataset(f)).toHaveLength(1);
   expect((await db().query("SELECT * FROM survey_responses")).rowCount).toBe(0);
+});
+it("stoppar både nya sessioner och inskickning från tidigare sessioner i stängd produktion", async () => {
+  const existing = session();
+  const unopened = session();
+  expect((await post(open, existing)).status).toBe(200);
+  const { sessionId, resumeToken, surveyVersion } = existing;
+  const payload = { sessionId, resumeToken, surveyVersion, answers: a };
+  try {
+    vi.stubEnv("VERCEL_ENV", "production");
+    for (const approval of ["no", "yes"]) {
+      vi.stubEnv("LAUNCH_APPROVED", approval);
+      for (const response of [
+        await post(open, unopened),
+        await post(send, payload),
+      ]) {
+        expect(response.status).toBe(503);
+        expect(await response.json()).toEqual({
+          error: "Enkäten är stängd för svar.",
+        });
+      }
+    }
+  } finally {
+    vi.unstubAllEnvs();
+  }
+  expect(
+    (
+      await db().query("SELECT id FROM survey_sessions WHERE id=$1", [
+        unopened.sessionId,
+      ])
+    ).rowCount,
+  ).toBe(0);
+  expect(
+    (
+      await db().query("SELECT id FROM survey_responses WHERE session_id=$1", [
+        sessionId,
+      ])
+    ).rowCount,
+  ).toBe(0);
 });
 it("delad trafikbudget lämnar utrymme för marknads-Wi-Fi och nekar över kvoten", async () => {
   await db().query(

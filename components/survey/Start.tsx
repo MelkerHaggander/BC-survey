@@ -21,7 +21,7 @@ function landingDraft(params: URLSearchParams) {
   }
   return d;
 }
-export default function Start() {
+export default function Start({ open }: { open: boolean }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [resume, setResume] = useState(false),
@@ -29,13 +29,12 @@ export default function Start() {
   const lock = useRef(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setResume(
-        !!landingDraft(new URLSearchParams(location.search))?.confirmed,
-      );
-      setKiosk(new URLSearchParams(location.search).get("mode") === "kiosk");
+      const params = new URLSearchParams(location.search);
+      if (open) setResume(!!landingDraft(params)?.confirmed);
+      setKiosk(params.get("mode") === "kiosk");
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [open]);
   async function start() {
     if (lock.current) return;
     lock.current = true;
@@ -83,15 +82,28 @@ export default function Start() {
             Upptäck din AI-profil och hjälp oss förstå hur människor använder AI
             idag.
           </p>
-          <button className="primary" disabled={busy} onClick={start}>
-            {busy ? "Startar…" : resume ? "Fortsätt testet" : "Starta testet"}
-            <ArrowRight size={20} />
-          </button>
-          <span className="note">
-            <LockKeyhole size={14} />
-            Inget konto krävs
-          </span>
-          {error && <p role="alert">{error}</p>}
+          {open ? (
+            <>
+              <button className="primary" disabled={busy} onClick={start}>
+                {busy
+                  ? "Startar…"
+                  : resume
+                    ? "Fortsätt testet"
+                    : "Starta testet"}
+                <ArrowRight size={20} />
+              </button>
+              <span className="note">
+                <LockKeyhole size={14} />
+                Inget konto krävs
+              </span>
+              {error && <p role="alert">{error}</p>}
+            </>
+          ) : (
+            <p className="status">
+              <LockKeyhole size={16} aria-hidden="true" />
+              Enkäten är stängd för svar.
+            </p>
+          )}
         </div>
         <aside className="art">
           <Print />

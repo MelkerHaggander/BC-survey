@@ -1,4 +1,4 @@
-import { checkProduction } from "./production.mjs";
+import { collectionStatus } from "./production.mjs";
 import { ZodError } from "zod";
 import { db } from "./db";
 export class Fault extends Error {
@@ -31,7 +31,8 @@ export function failure(e: unknown) {
   );
 }
 export async function body(req: Request) {
-  checkProduction();
+  if (!collectionStatus().open)
+    throw new Fault(503, "Enkäten är stängd för svar.");
   const origin = req.headers.get("origin");
   const local = new URL(req.url);
   const host = req.headers.get("host");

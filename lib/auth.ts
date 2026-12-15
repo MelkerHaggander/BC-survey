@@ -1,6 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
 import GitHub from "next-auth/providers/github";
+import { adminConfigured } from "./production.mjs";
 export function allowed(id: unknown) {
   return (
     typeof id === "string" &&
@@ -46,7 +47,7 @@ export const authOptions: NextAuthOptions = {
   },
 };
 export async function isAdmin() {
-  if (!process.env.AUTH_SECRET) return false;
+  if (!process.env.AUTH_SECRET || !adminConfigured()) return false;
   const session = await getServerSession(authOptions);
   return allowed(session?.user?.name);
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Frame } from "@/components/Frame";
+import { collectionStatus } from "@/lib/production.mjs";
 export const dynamic = "force-dynamic";
 export default async function Privacy({
   searchParams,
@@ -15,8 +16,12 @@ export default async function Privacy({
           ← Till startsidan
         </Link>
         <h1>Så hanterar vi svaren</h1>
-        {e.LAUNCH_APPROVED !== "yes" && (
-          <p className="status">Testmiljö. Använd endast testsvar.</p>
+        {!collectionStatus().open ? (
+          <p className="status">Enkäten är stängd för svar.</p>
+        ) : (
+          e.LAUNCH_APPROVED !== "yes" && (
+            <p className="status">Testmiljö. Använd endast testsvar.</p>
+          )
         )}
         <h2>Varför frågar vi?</h2>
         <p>
