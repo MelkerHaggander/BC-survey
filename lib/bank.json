@@ -1,0 +1,136 @@
+{
+  "usage_frequency": {
+    "title": "Hur ofta använder du AI-verktyg, till exempel ChatGPT, Claude, Gemini eller Copilot?",
+    "options": {
+      "daily": "Varje dag",
+      "weekly": "Minst en gång i veckan, men inte varje dag",
+      "monthly": "Några gånger i månaden",
+      "rarely": "Mer sällan",
+      "never": "Aldrig"
+    }
+  },
+  "ai_tools": {
+    "title": "Vilka AI-verktyg har du använt de senaste 30 dagarna?",
+    "options": {
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "copilot": "Microsoft Copilot",
+      "grok": "Grok",
+      "perplexity": "Perplexity",
+      "other": "Annat AI-verktyg",
+      "none": "Inget",
+      "unknown": "Vet inte"
+    }
+  },
+  "use_cases": {
+    "title": "Vad brukar du använda AI till?",
+    "options": {
+      "studies": "Skola och studier",
+      "work": "Arbete",
+      "search": "Söka information",
+      "writing": "Skriva texter och mejl",
+      "coding": "Programmering",
+      "media": "Bilder, musik och video",
+      "ideas": "Idéer och problemlösning",
+      "planning": "Planering av vardagen",
+      "entertainment": "Underhållning",
+      "companionship": "Samtal och sällskap",
+      "other": "Annat"
+    }
+  },
+  "trust_level": {
+    "title": "Hur mycket litar du generellt på information du får från AI?",
+    "options": {
+      "1": "Inte alls",
+      "2": "Ganska lite",
+      "3": "Varken mycket eller lite",
+      "4": "Ganska mycket",
+      "5": "Helt och hållet",
+      "unknown": "Vet inte"
+    }
+  },
+  "primary_concern": {
+    "title": "Vad tycker du är den största nackdelen eller risken med AI idag?",
+    "options": {
+      "incorrect": "Felaktiga eller missvisande svar",
+      "privacy": "Bristande integritet och datasäkerhet",
+      "jobs": "Påverkan på arbetstillfällen",
+      "dependency": "Att människor blir för beroende av AI",
+      "fraud": "Bedrägerier och manipulation",
+      "difficulty": "Att AI är svårt att använda",
+      "environment": "Miljöpåverkan",
+      "other": "Annat",
+      "none": "Jag ser inga större problem",
+      "unknown": "Vet inte"
+    }
+  },
+  "repetition_frequency": {
+    "title": "Hur många gånger under de senaste 30 dagarna har du behövt förklara något för en AI som du redan har berättat för samma AI tidigare?",
+    "options": {
+      "zero": "Aldrig",
+      "once": "En gång",
+      "two_three": "2–3 gånger",
+      "four_nineteen": "4–19 gånger",
+      "twenty_plus": "20 gånger eller fler",
+      "unknown": "Minns inte"
+    }
+  },
+  "cross_tool_friction": {
+    "title": "När du byter AI-verktyg för samma uppgift, hur ofta behöver du skriva in eller kopiera samma bakgrundsinformation igen?",
+    "options": {
+      "never": "Aldrig",
+      "rarely": "Sällan",
+      "sometimes": "Ibland",
+      "often": "Ofta",
+      "always": "Alltid eller nästan alltid",
+      "not_switching": "Jag byter inte verktyg för samma uppgift",
+      "unknown": "Vet inte"
+    }
+  },
+  "future_outlook": {
+    "title": "Hur tror du att AI kommer att påverka ditt liv under de kommande fem åren?",
+    "options": {
+      "very_positive": "Mycket positivt",
+      "positive": "Ganska positivt",
+      "neutral": "Varken positivt eller negativt",
+      "negative": "Ganska negativt",
+      "very_negative": "Mycket negativt",
+      "unknown": "Vet inte"
+    }
+  },
+  "concept_interest": {
+    "title": "Hur användbar skulle en tjänst som låter olika AI-verktyg använda samma sparade bakgrundsinformation vara för dig?",
+    "options": {
+      "very_useful": "Mycket användbar",
+      "somewhat_useful": "Ganska användbar",
+      "not_very_useful": "Inte särskilt användbar",
+      "not_useful": "Inte alls användbar",
+      "unknown": "Vet inte"
+    }
+  },
+  "age_group": {
+    "title": "Vilken åldersgrupp tillhör du?",
+    "options": {
+      "under_16": "Under 16 år",
+      "age_16_17": "16–17 år",
+      "age_18_19": "18–19 år",
+      "age_20_29": "20–29 år",
+      "age_30_49": "30–49 år",
+      "age_50_plus": "50 år eller äldre",
+      "prefer_not": "Vill inte svara"
+    }
+  },
+  "non_usage_reason": {
+    "title": "Vad är den främsta anledningen till att du inte använder AI?",
+    "options": {
+      "no_need": "Jag har inget behov",
+      "dont_know_how": "Jag vet inte hur man gör",
+      "distrust": "Jag litar inte på AI",
+      "privacy": "Jag oroar mig för min integritet",
+      "prefer_alternatives": "Jag föredrar andra sätt att arbeta",
+      "other": "Annat",
+      "unknown": "Vet inte"
+    }
+  }
+}

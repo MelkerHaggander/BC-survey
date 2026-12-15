@@ -1,0 +1,8 @@
+Boring_Context_Survey_Specifikation.md
+package-lock.json
+next-env.d.ts
+.next
+.local
+node_modules
+test-results
+playwright-report
