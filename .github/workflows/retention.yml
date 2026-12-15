@@ -1,6 +1,8 @@
 name: Survey retention
 
 on:
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,4 +32,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.PURGE_DATABASE_URL }}
           RETENTION_DAYS: "90"
-        run: npm run db:purge
+          run: |
+          npm run db:purge -- --apply
+          npm run db:purge
